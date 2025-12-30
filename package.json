@@ -1,0 +1,21 @@
+{
+  "name": "lit3tools",
+  "private": true,
+  "version": "1.0.0",
+  "main": "app/electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently \"npm run frontend:dev\" \"npm run electron:dev\"",
+    "frontend:dev": "cd app/frontend && npm run dev",
+    "frontend:build": "cd app/frontend && npm run build",
+    "electron:dev": "electron app/electron/main.cjs",
+    "build": "npm run frontend:build",
+    "build:dir": "npm run build && electron-builder --win --dir",
+    "build:zip": "npm run build && electron-builder --config electron-builder.yml",
+    "build:portable": "npm run build && electron-builder --config electron-builder.yml --win portable"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^39.2.1",
+    "electron-builder": "^26.0.12"
+  }
+}

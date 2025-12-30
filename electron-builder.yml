@@ -1,0 +1,40 @@
+appId: com.lit3tools.app
+productName: Lit3Tools
+
+directories:
+  output: dist
+  buildResources: .
+
+files:
+  # Incluir solo lo necesario
+  - app/electron/main.cjs
+  - app/electron/preload.js
+  - app/frontend/dist/**
+  - package.json
+
+  # Excluir proyectos del frontend en desarrollo
+  - "!app/frontend/node_modules/**"
+  - "!app/frontend/src/**"
+  - "!app/frontend/public/**"
+
+  # Excluir archivos innecesarios
+  - "!**/*.map"
+  - "!**/*.ts"
+  - "!**/vite.config.*"
+  - "!**/tsconfig.*"
+  - "!**/package-lock.json"
+  - "!.git/**"
+
+extraResources:
+  - from: app/python
+    to: python
+  - from: app/backend
+    to: backend
+
+asar: true
+asarUnpack:
+  - app/electron/preload.js
+
+win:
+  target:
+    - zip
